@@ -27,6 +27,7 @@ VALID_INTENTS = {
 
 
 
+
 def coordinator_node(state: BankFlowState) -> dict:
     query = state.get("query", "").strip()
 
@@ -36,8 +37,29 @@ def coordinator_node(state: BankFlowState) -> dict:
             "error": "Query cannot be empty.",
         }
 
+    # Deterministically route cheque-book confirmations.
+    history = state.get("messages", [])
+    last_message = history[-1] if history else {}
+
+    confirmation_prompt = (
+        last_message.get("role") == "assistant"
+        and "reply yes to submit" in last_message.get("content", "").lower()
+    )
+
+    confirmation_answers = {
+        "yes", "yes confirm", "confirm", "proceed",
+        "no", "cancel", "no cancel",
+    }
+
+    if confirmation_prompt and query.lower() in confirmation_answers:
+        return {
+            "intent": "services",
+            "status": "routed",
+            "error": "",
+        }
+
     try:
-        messages = list(state.get("messages", []))
+        messages = list(history)
 
         messages.append({
             "role": "user",
