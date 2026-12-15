@@ -53,3 +53,36 @@ def test_resolves_request_followup():
 
 def test_ambiguous_without_history():
     assert resolve_service_category("What about the second one?") == "ambiguous"
+
+
+
+def test_multiple_categories_in_history_are_ambiguous():
+    messages = [
+        {"role": "user", "content": "Show my cards and loans."}
+    ]
+
+    assert resolve_service_category("What is its status?", messages) == "ambiguous"
+
+
+def test_loan_and_request_context_is_ambiguous():
+    messages = [
+        {"role": "user", "content": "Show my loan and KYC request."}
+    ]
+
+    assert resolve_service_category("What is its status?", messages) == "ambiguous"
+
+
+def test_explicit_category_overrides_mixed_history():
+    messages = [
+        {"role": "user", "content": "Show my cards and loans."}
+    ]
+
+    assert resolve_service_category("Show my cards", messages) == "cards"
+
+
+def test_single_category_followup_still_works():
+    messages = [
+        {"role": "user", "content": "Show my debit card."}
+    ]
+
+    assert resolve_service_category("What is its status?", messages) == "cards"
