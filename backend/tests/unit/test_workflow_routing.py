@@ -16,7 +16,7 @@ def run_query(query: str, intent: str | None = None):
         return bankflow_graph.invoke(state)
 
     with patch(
-        "app.graph.nodes.groq_provider.generate_response",
+        "app.graph.nodes.groq_provider.generate_chat_response",
         return_value=f'{{"intent": "{intent}"}}',
     ):
         return bankflow_graph.invoke(state)
@@ -49,7 +49,7 @@ def test_general_routing():
 
 def test_invalid_json_stops_workflow():
     with patch(
-        "app.graph.nodes.groq_provider.generate_response",
+        "app.graph.nodes.groq_provider.generate_chat_response",
         return_value="This is not JSON",
     ):
         result = run_query("Show my balance")
@@ -60,7 +60,7 @@ def test_invalid_json_stops_workflow():
 
 def test_invalid_intent_stops_workflow():
     with patch(
-        "app.graph.nodes.groq_provider.generate_response",
+        "app.graph.nodes.groq_provider.generate_chat_response",
         return_value='{"intent": "payments"}',
     ):
         result = run_query("Show my balance")
@@ -70,7 +70,7 @@ def test_invalid_intent_stops_workflow():
 
 def test_groq_api_failure_stops_workflow():
     with patch(
-        "app.graph.nodes.groq_provider.generate_response",
+        "app.graph.nodes.groq_provider.generate_chat_response",
         side_effect=RuntimeError("API unavailable"),
     ):
         result = run_query("Show my balance")

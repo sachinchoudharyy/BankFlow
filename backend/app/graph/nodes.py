@@ -25,6 +25,7 @@ VALID_INTENTS = {
 }
 
 
+
 def coordinator_node(state: BankFlowState) -> dict:
     query = state.get("query", "").strip()
 
@@ -35,9 +36,16 @@ def coordinator_node(state: BankFlowState) -> dict:
         }
 
     try:
-        response = groq_provider.generate_response(
+        messages = list(state.get("messages", []))
+
+        messages.append({
+            "role": "user",
+            "content": query,
+        })
+
+        response = groq_provider.generate_chat_response(
             system_prompt=COORDINATOR_PROMPT,
-            user_prompt=query,
+            messages=messages,
             temperature=0,
             max_tokens=200,
         )

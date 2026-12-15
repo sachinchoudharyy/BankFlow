@@ -21,12 +21,44 @@ with open(PROMPT_PATH, "r", encoding="utf-8") as file:
     SERVICE_PROMPT = file.read()
 
 
+
 def service_agent_node(state: BankFlowState) -> dict:
     customer_id = state["customer_id"]
-    query = state.get("query", "").lower()
+    query = state.get("query", "").strip().lower()
+    history = state.get("messages", [])
 
     try:
-        if "card" in query:
+        # Determine service category from current query first.
+        if any(word in query for word in ["card", "debit", "credit"]):
+            category = "cards"
+
+        elif any(word in query for word in ["loan", "emi"]):
+            category = "loans"
+
+        elif any(word in query for word in ["request", "cheque", "kyc", "address"]):
+            category = "requests"
+
+        else:
+            # Use recent conversation context for follow-up queries.
+            previous_user_messages = [
+                message["content"].lower()
+                for message in history
+                if message.get("role") == "user"
+            ]
+
+            recent_context = " ".join(previous_user_messages[-3:])
+
+            if any(word in recent_context for word in ["card", "debit", "credit"]):
+                category = "cards"
+
+            elif any(word in recent_context for word in ["loan", "emi"]):
+                category = "loans"
+
+            else:
+                category = "requests"
+
+        # Fetch verified records for the authenticated customer.
+        if category == "cards":
             records = get_cards_by_customer(customer_id)
 
             record_context = "\n".join(
@@ -38,7 +70,7 @@ def service_agent_node(state: BankFlowState) -> dict:
             )
             record_type = "Verified card records"
 
-        elif any(word in query for word in ["loan", "emi"]):
+        elif category == "loans":
             records = get_loans_by_customer(customer_id)
 
             record_context = "\n".join(
@@ -66,7 +98,7 @@ def service_agent_node(state: BankFlowState) -> dict:
                 "status": "completed",
             }
 
-        messages = list(state.get("messages", []))
+        messages = list(history)
 
         messages.append({
             "role": "user",
