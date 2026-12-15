@@ -4,6 +4,8 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 
+from app.security.pii_redaction import redact_pii
+
 load_dotenv()
 
 
@@ -32,8 +34,14 @@ class GroqProvider:
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
+                {
+                    "role": "system",
+                    "content": redact_pii(system_prompt),
+                },
+                {
+                    "role": "user",
+                    "content": redact_pii(user_prompt),
+                },
             ],
             temperature=temperature,
             max_tokens=max_tokens,
@@ -54,11 +62,22 @@ class GroqProvider:
         max_tokens: int = 500,
     ) -> str:
 
+        safe_messages = [
+            {
+                **message,
+                "content": redact_pii(message["content"]),
+            }
+            for message in messages
+        ]
+
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
-                {"role": "system", "content": system_prompt},
-                *messages,
+                {
+                    "role": "system",
+                    "content": redact_pii(system_prompt),
+                },
+                *safe_messages,
             ],
             temperature=temperature,
             max_tokens=max_tokens,

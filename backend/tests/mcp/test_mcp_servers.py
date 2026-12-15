@@ -8,6 +8,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
+
 SERVERS = [
     (
         "Accounts",
@@ -32,6 +33,7 @@ SERVERS = [
         {"customer_id": "CUST0001"},
     ),
 ]
+
 
 
 async def run_server(name, module, tool_name, arguments):
@@ -74,3 +76,33 @@ async def test_all_mcp_servers():
         except TimeoutError:
             pytest.fail(f"{name} MCP server timed out after 45 seconds")
 
+
+@pytest.mark.asyncio
+async def test_cheque_book_tool_schema():
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "app.mcp_servers.services_server"],
+        env=os.environ.copy(),
+    )
+
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+
+            tools = await session.list_tools()
+
+            cheque_tool = next(
+                (
+                    tool for tool in tools.tools
+                    if tool.name == "request_cheque_book_tool"
+                ),
+                None,
+            )
+
+            assert cheque_tool is not None
+
+            properties = cheque_tool.inputSchema["properties"]
+
+            assert "customer_id" in properties
+            assert "account_id" in properties
+            assert "confirmed" in properties

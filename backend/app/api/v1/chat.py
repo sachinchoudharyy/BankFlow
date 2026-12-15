@@ -16,6 +16,8 @@ from app.session_store.conversation_manager import (
     add_assistant_message,
 )
 
+from app.security.rate_limiter import check_chat_rate_limit
+
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
@@ -24,6 +26,7 @@ logger = logging.getLogger(__name__)
 def chat(
     request: ChatRequest,
     customer: CustomerIdentity = Depends(get_current_customer),
+    _: None = Depends(check_chat_rate_limit),
 ):
     try:
         # Load previous conversation

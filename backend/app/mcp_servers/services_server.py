@@ -1,7 +1,10 @@
 
 from mcp.server.fastmcp import FastMCP
 
-from app.services.banking_service import get_customer_service_requests
+from app.services.banking_service import (
+    get_customer_service_requests,
+    request_cheque_book,
+)
 from app.services.card_service import (
     get_customer_cards,
     get_card_details,
@@ -53,6 +56,18 @@ def get_customer_service_requests_tool(customer_id: str) -> list[dict]:
     """Get service requests belonging to a customer."""
     return get_customer_service_requests(customer_id)
 
+@mcp.tool()
+def request_cheque_book_tool(
+    customer_id: str,
+    account_id: str,
+    confirmed: bool,
+) -> dict:
+    """Submit a cheque book request after explicit customer confirmation."""
+    return request_cheque_book(
+        customer_id=customer_id,
+        account_id=account_id,
+        confirmed=confirmed,
+    )
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
