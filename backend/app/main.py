@@ -17,7 +17,10 @@ app.include_router(api_router, prefix="/api/v1")
 # Frontend development URL
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+    "http://localhost:5173",
+    "https://bankflow-frontend-e3cc.onrender.com",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
