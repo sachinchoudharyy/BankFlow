@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from app.agents.service_context import resolve_service_category
-
+from app.agents.record_resolver import resolve_record
 from app.graph.state import BankFlowState
 from app.database.repositories.cards import get_cards_by_customer
 from app.database.repositories.loans import get_loans_by_customer
@@ -23,15 +23,12 @@ with open(PROMPT_PATH, "r", encoding="utf-8") as file:
     SERVICE_PROMPT = file.read()
 
 
-
-
 def service_agent_node(state: BankFlowState) -> dict:
     customer_id = state["customer_id"]
     query = state.get("query", "").strip()
     history = state.get("messages", [])
 
     try:
-        # Resolve category using current query and conversation history.
         category = resolve_service_category(query, history)
 
         if category == "ambiguous":
@@ -43,54 +40,53 @@ def service_agent_node(state: BankFlowState) -> dict:
                 "status": "completed",
             }
 
-        # Fetch verified customer records.
         if category == "cards":
             records = get_cards_by_customer(customer_id)
-
-            record_context = "\n".join(
-                f"Card Type: {card['card_type']}, "
-                f"Network: {card['network']}, "
-                f"Masked PAN: {card['masked_pan']}, "
-                f"Status: {card['card_status']}"
-                for card in records
-            )
-            record_type = "Verified card records"
+            id_field = "card_id"
+            status_field = "card_status"
 
         elif category == "loans":
             records = get_loans_by_customer(customer_id)
-
-            record_context = "\n".join(
-                f"Loan Type: {loan['loan_type']}, "
-                f"Outstanding: {loan['outstanding_amount']}, "
-                f"EMI: {loan['emi_amount']}, "
-                f"Status: {loan['loan_status']}"
-                for loan in records
-            )
-            record_type = "Verified loan records"
+            id_field = "loan_id"
+            status_field = "loan_status"
 
         else:
             records = get_service_requests_by_customer(customer_id)
+            id_field = "request_id"
+            status_field = "request_status"
 
-            record_context = "\n".join(
-                f"Request Type: {request['request_type']}, "
-                f"Status: {request['request_status']}"
-                for request in records
-            )
-            record_type = "Verified service request records"
+        result = resolve_record(category, records, query)
 
-        if not records:
+        if result["status"] == "not_found":
             return {
-                "agent_response": "No matching records found.",
+                "agent_response": "No matching banking record was found.",
                 "status": "completed",
             }
 
-        messages = list(history)
+        if result["status"] != "selected":
+            return {
+                "agent_response": (
+                    "I found multiple possible records. "
+                    "Could you specify which one you mean?"
+                ),
+                "status": "completed",
+            }
 
+        selected_record = result["record"]
+
+        record_context = (
+            f"Verified {category} record:\n"
+            f"{id_field}: {selected_record[id_field]}\n"
+            f"{status_field}: {selected_record[status_field]}\n"
+            f"Record details: {selected_record}"
+        )
+
+        messages = list(history)
         messages.append({
             "role": "user",
             "content": (
                 f"Current query: {query}\n\n"
-                f"{record_type}:\n{record_context}"
+                f"{record_context}"
             ),
         })
 

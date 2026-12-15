@@ -11,6 +11,7 @@ def get_cards_by_customer(customer_id: str):
             "masked_pan, expiry_month, expiry_year, card_status"
         )
         .eq("customer_id", customer_id)
+        .order("card_id", desc=False)
         .execute()
     )
 

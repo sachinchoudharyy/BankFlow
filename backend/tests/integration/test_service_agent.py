@@ -69,12 +69,14 @@ def test_service_agent_resolves_card_followup(monkeypatch):
         ],
         [
             {
+                "card_id": "CARD001",
                 "card_type": "Debit",
                 "network": "Visa",
                 "masked_pan": "XXXX1111",
                 "card_status": "Active",
             },
             {
+                "card_id": "CARD002",
                 "card_type": "Credit",
                 "network": "Mastercard",
                 "masked_pan": "XXXX2222",
@@ -101,6 +103,7 @@ def test_service_agent_resolves_loan_followup(monkeypatch):
         ],
         [
             {
+                "loan_id": "LOAN001",
                 "loan_type": "Personal",
                 "outstanding_amount": 50000,
                 "emi_amount": 4500,
@@ -130,6 +133,7 @@ def test_service_agent_resolves_request_followup(monkeypatch):
         ],
         [
             {
+                "request_id": "REQ001",
                 "request_type": "Address Update",
                 "request_status": "Pending",
             },
@@ -140,11 +144,7 @@ def test_service_agent_resolves_request_followup(monkeypatch):
     groq_mock.assert_called_once()
 
 
-
 def test_service_agent_asks_clarification_for_ambiguous_query(monkeypatch):
-    from unittest.mock import Mock
-    import app.agents.service_agent as service_agent
-
     cards_mock = Mock()
     loans_mock = Mock()
     requests_mock = Mock()
@@ -160,7 +160,9 @@ def test_service_agent_asks_clarification_for_ambiguous_query(monkeypatch):
         service_agent, "get_service_requests_by_customer", requests_mock
     )
     monkeypatch.setattr(
-        service_agent.groq_provider, "generate_chat_response", groq_mock
+        service_agent.groq_provider,
+        "generate_chat_response",
+        groq_mock,
     )
 
     result = service_agent.service_agent_node({

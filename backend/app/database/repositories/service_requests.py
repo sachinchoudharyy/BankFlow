@@ -12,6 +12,7 @@ def get_service_requests_by_customer(customer_id: str):
         )
         .eq("customer_id", customer_id)
         .order("created_at", desc=True)
+        .order("request_id", desc=False)
         .execute()
     )
 

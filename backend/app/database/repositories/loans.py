@@ -12,6 +12,7 @@ def get_loans_by_customer(customer_id: str):
             "tenure_months, emi_amount, loan_status"
         )
         .eq("customer_id", customer_id)
+        .order("loan_id", desc=False)
         .execute()
     )
 
