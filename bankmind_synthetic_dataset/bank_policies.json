@@ -1,0 +1,50 @@
+[
+  {
+    "policy_id": "POL001",
+    "topic": "daily_transfer_limit",
+    "title": "Daily transfer limits",
+    "content": "For synthetic demo accounts, the default daily digital transfer limit is INR 100,000. Higher limits require additional verification and approval. The limit applies per customer across eligible accounts."
+  },
+  {
+    "policy_id": "POL002",
+    "topic": "cheque_book",
+    "title": "Cheque book requests",
+    "content": "A cheque book request can be submitted only for an active account. The customer must be authenticated and must own the account. Submission creates a pending service request; it does not guarantee dispatch."
+  },
+  {
+    "policy_id": "POL003",
+    "topic": "card_block",
+    "title": "Card blocking",
+    "content": "An authenticated customer may request a block for a card they own. Card blocking is a sensitive state-changing action and requires explicit confirmation before execution."
+  },
+  {
+    "policy_id": "POL004",
+    "topic": "statement",
+    "title": "Account statements",
+    "content": "A customer may request a statement only for an account they own. Statement retrieval is read-only. The system should redact sensitive identifiers in logs."
+  },
+  {
+    "policy_id": "POL005",
+    "topic": "kyc",
+    "title": "KYC status",
+    "content": "Customers with pending KYC may have selected services restricted. The service layer must check KYC and account status before accepting a request."
+  },
+  {
+    "policy_id": "POL006",
+    "topic": "loan_eligibility",
+    "title": "Loan information",
+    "content": "Loan information shown in this demo is informational only. Eligibility decisions must use deterministic policy checks and must not be invented by an LLM."
+  },
+  {
+    "policy_id": "POL007",
+    "topic": "failed_transactions",
+    "title": "Failed and pending transactions",
+    "content": "Only successful transactions should be included in confirmed spending totals. Pending, failed, and reversed transactions must be separately identified."
+  },
+  {
+    "policy_id": "POL008",
+    "topic": "privacy",
+    "title": "Customer data privacy",
+    "content": "A customer may access only records associated with their authenticated customer identity. Never trust a customer_id supplied by the language model or user without server-side authorization."
+  }
+]

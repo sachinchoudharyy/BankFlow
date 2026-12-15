@@ -1,0 +1,201 @@
+request_id,customer_id,account_id,request_type,request_status,created_at,details
+SR000001,CUST0013,ACC00018,debit_card_block,submitted,2025-09-22,Branch-assisted request
+SR000002,CUST0018,ACC00023,cheque_book_request,completed,2025-07-26,Requested through mobile banking
+SR000003,CUST0031,ACC00041,debit_card_block,completed,2025-01-07,Requested through mobile banking
+SR000004,CUST0019,ACC00025,statement_request,in_progress,2025-07-21,Awaiting verification
+SR000005,CUST0011,ACC00016,debit_card_block,submitted,2025-03-13,Branch-assisted request
+SR000006,CUST0032,ACC00042,debit_card_block,in_progress,2025-10-02,Awaiting verification
+SR000007,CUST0057,ACC00074,statement_request,rejected,2025-07-17,Customer initiated request
+SR000008,CUST0040,ACC00053,limit_increase,in_progress,2025-11-30,Awaiting verification
+SR000009,CUST0082,ACC00105,statement_request,rejected,2025-06-04,Customer initiated request
+SR000010,CUST0070,ACC00090,statement_request,in_progress,2025-02-08,Customer initiated request
+SR000011,CUST0058,ACC00075,debit_card_block,completed,2025-01-27,Customer initiated request
+SR000012,CUST0031,ACC00041,cheque_book_request,completed,2025-02-07,Customer initiated request
+SR000013,CUST0089,ACC00115,debit_card_block,completed,2025-08-25,Requested through mobile banking
+SR000014,CUST0045,ACC00060,debit_card_block,rejected,2025-06-27,Branch-assisted request
+SR000015,CUST0009,ACC00013,limit_increase,in_progress,2025-10-31,Requested through mobile banking
+SR000016,CUST0063,ACC00081,debit_card_block,completed,2025-04-05,Requested through mobile banking
+SR000017,CUST0072,ACC00093,limit_increase,in_progress,2025-09-19,Requested through mobile banking
+SR000018,CUST0049,ACC00066,debit_card_block,rejected,2025-10-09,Awaiting verification
+SR000019,CUST0067,ACC00087,statement_request,submitted,2025-05-21,Requested through mobile banking
+SR000020,CUST0084,ACC00107,address_update,rejected,2025-11-30,Requested through mobile banking
+SR000021,CUST0011,ACC00016,limit_increase,in_progress,2025-02-06,Customer initiated request
+SR000022,CUST0093,ACC00120,limit_increase,in_progress,2025-02-11,Requested through mobile banking
+SR000023,CUST0041,ACC00055,address_update,rejected,2025-01-30,Branch-assisted request
+SR000024,CUST0001,ACC00001,cheque_book_request,rejected,2025-09-03,Branch-assisted request
+SR000025,CUST0001,ACC00001,limit_increase,completed,2025-12-04,Awaiting verification
+SR000026,CUST0026,ACC00034,statement_request,rejected,2025-09-16,Awaiting verification
+SR000027,CUST0091,ACC00118,debit_card_block,submitted,2025-05-02,Customer initiated request
+SR000028,CUST0042,ACC00056,cheque_book_request,completed,2025-10-10,Branch-assisted request
+SR000029,CUST0095,ACC00122,address_update,in_progress,2025-03-25,Branch-assisted request
+SR000030,CUST0075,ACC00097,address_update,submitted,2025-04-11,Requested through mobile banking
+SR000031,CUST0091,ACC00118,address_update,submitted,2025-06-29,Branch-assisted request
+SR000032,CUST0013,ACC00018,debit_card_block,completed,2025-02-26,Customer initiated request
+SR000033,CUST0004,ACC00006,statement_request,completed,2025-06-25,Customer initiated request
+SR000034,CUST0087,ACC00111,statement_request,in_progress,2025-07-25,Branch-assisted request
+SR000035,CUST0094,ACC00121,address_update,submitted,2025-05-09,Customer initiated request
+SR000036,CUST0063,ACC00081,statement_request,in_progress,2025-03-14,Requested through mobile banking
+SR000037,CUST0034,ACC00045,statement_request,rejected,2025-09-15,Awaiting verification
+SR000038,CUST0006,ACC00009,debit_card_block,in_progress,2025-11-21,Customer initiated request
+SR000039,CUST0018,ACC00023,statement_request,submitted,2025-09-27,Requested through mobile banking
+SR000040,CUST0046,ACC00061,statement_request,completed,2025-03-13,Customer initiated request
+SR000041,CUST0010,ACC00014,statement_request,completed,2025-10-25,Awaiting verification
+SR000042,CUST0032,ACC00042,debit_card_block,submitted,2025-02-14,Branch-assisted request
+SR000043,CUST0078,ACC00100,debit_card_block,submitted,2025-01-09,Awaiting verification
+SR000044,CUST0021,ACC00027,cheque_book_request,rejected,2025-06-21,Branch-assisted request
+SR000045,CUST0087,ACC00111,cheque_book_request,in_progress,2025-09-30,Customer initiated request
+SR000046,CUST0066,ACC00086,debit_card_block,rejected,2025-06-02,Branch-assisted request
+SR000047,CUST0092,ACC00119,cheque_book_request,submitted,2025-03-08,Customer initiated request
+SR000048,CUST0065,ACC00084,address_update,submitted,2025-05-10,Customer initiated request
+SR000049,CUST0070,ACC00090,statement_request,submitted,2025-03-10,Branch-assisted request
+SR000050,CUST0055,ACC00072,statement_request,rejected,2025-09-30,Awaiting verification
+SR000051,CUST0083,ACC00106,debit_card_block,submitted,2025-05-25,Awaiting verification
+SR000052,CUST0002,ACC00002,debit_card_block,submitted,2025-05-24,Requested through mobile banking
+SR000053,CUST0083,ACC00106,statement_request,completed,2025-04-20,Requested through mobile banking
+SR000054,CUST0040,ACC00053,debit_card_block,submitted,2025-01-23,Awaiting verification
+SR000055,CUST0047,ACC00062,cheque_book_request,submitted,2025-05-31,Awaiting verification
+SR000056,CUST0001,ACC00001,cheque_book_request,completed,2025-02-26,Requested through mobile banking
+SR000057,CUST0016,ACC00021,address_update,completed,2025-06-20,Awaiting verification
+SR000058,CUST0074,ACC00096,debit_card_block,submitted,2025-08-30,Requested through mobile banking
+SR000059,CUST0088,ACC00113,debit_card_block,completed,2025-08-05,Awaiting verification
+SR000060,CUST0017,ACC00022,statement_request,rejected,2025-02-09,Awaiting verification
+SR000061,CUST0092,ACC00119,statement_request,rejected,2025-09-01,Awaiting verification
+SR000062,CUST0048,ACC00064,debit_card_block,rejected,2025-08-26,Customer initiated request
+SR000063,CUST0017,ACC00022,limit_increase,submitted,2025-09-30,Requested through mobile banking
+SR000064,CUST0079,ACC00101,debit_card_block,submitted,2025-05-23,Awaiting verification
+SR000065,CUST0029,ACC00037,address_update,completed,2025-03-01,Branch-assisted request
+SR000066,CUST0041,ACC00055,limit_increase,rejected,2025-09-19,Customer initiated request
+SR000067,CUST0083,ACC00106,debit_card_block,completed,2025-02-28,Customer initiated request
+SR000068,CUST0064,ACC00082,address_update,submitted,2025-05-07,Customer initiated request
+SR000069,CUST0045,ACC00060,address_update,completed,2025-11-14,Requested through mobile banking
+SR000070,CUST0073,ACC00095,limit_increase,completed,2025-05-03,Awaiting verification
+SR000071,CUST0093,ACC00120,cheque_book_request,completed,2025-05-23,Branch-assisted request
+SR000072,CUST0077,ACC00099,debit_card_block,in_progress,2025-08-18,Customer initiated request
+SR000073,CUST0087,ACC00111,address_update,submitted,2025-07-30,Requested through mobile banking
+SR000074,CUST0067,ACC00087,statement_request,rejected,2025-01-05,Requested through mobile banking
+SR000075,CUST0007,ACC00011,cheque_book_request,completed,2025-04-11,Awaiting verification
+SR000076,CUST0072,ACC00093,debit_card_block,submitted,2025-06-27,Branch-assisted request
+SR000077,CUST0088,ACC00113,address_update,in_progress,2025-12-11,Branch-assisted request
+SR000078,CUST0035,ACC00046,cheque_book_request,rejected,2025-09-22,Awaiting verification
+SR000079,CUST0059,ACC00076,limit_increase,in_progress,2025-11-26,Requested through mobile banking
+SR000080,CUST0014,ACC00019,cheque_book_request,rejected,2025-03-13,Customer initiated request
+SR000081,CUST0036,ACC00047,limit_increase,completed,2025-09-11,Customer initiated request
+SR000082,CUST0016,ACC00021,address_update,rejected,2025-02-24,Awaiting verification
+SR000083,CUST0047,ACC00062,limit_increase,submitted,2025-05-24,Customer initiated request
+SR000084,CUST0003,ACC00004,limit_increase,rejected,2025-07-29,Awaiting verification
+SR000085,CUST0011,ACC00016,address_update,completed,2025-03-18,Awaiting verification
+SR000086,CUST0017,ACC00022,address_update,rejected,2025-01-31,Branch-assisted request
+SR000087,CUST0073,ACC00095,statement_request,submitted,2025-02-28,Customer initiated request
+SR000088,CUST0016,ACC00021,statement_request,submitted,2025-04-29,Requested through mobile banking
+SR000089,CUST0021,ACC00027,statement_request,submitted,2025-05-27,Branch-assisted request
+SR000090,CUST0029,ACC00037,statement_request,in_progress,2025-03-10,Branch-assisted request
+SR000091,CUST0049,ACC00066,limit_increase,rejected,2025-12-03,Branch-assisted request
+SR000092,CUST0077,ACC00099,debit_card_block,submitted,2025-05-14,Requested through mobile banking
+SR000093,CUST0066,ACC00086,statement_request,rejected,2025-11-16,Requested through mobile banking
+SR000094,CUST0034,ACC00045,limit_increase,in_progress,2025-05-26,Awaiting verification
+SR000095,CUST0003,ACC00004,limit_increase,submitted,2025-02-23,Requested through mobile banking
+SR000096,CUST0008,ACC00012,limit_increase,rejected,2025-05-28,Requested through mobile banking
+SR000097,CUST0018,ACC00023,cheque_book_request,completed,2025-07-02,Awaiting verification
+SR000098,CUST0048,ACC00064,limit_increase,submitted,2025-03-27,Awaiting verification
+SR000099,CUST0048,ACC00064,statement_request,submitted,2025-01-12,Requested through mobile banking
+SR000100,CUST0035,ACC00046,statement_request,completed,2025-04-12,Requested through mobile banking
+SR000101,CUST0046,ACC00061,statement_request,completed,2025-01-15,Branch-assisted request
+SR000102,CUST0027,ACC00035,debit_card_block,completed,2025-02-16,Requested through mobile banking
+SR000103,CUST0027,ACC00035,cheque_book_request,completed,2025-05-13,Customer initiated request
+SR000104,CUST0082,ACC00105,cheque_book_request,submitted,2025-11-24,Requested through mobile banking
+SR000105,CUST0004,ACC00006,cheque_book_request,rejected,2025-02-22,Requested through mobile banking
+SR000106,CUST0095,ACC00122,limit_increase,in_progress,2025-01-28,Customer initiated request
+SR000107,CUST0047,ACC00062,debit_card_block,submitted,2025-06-08,Branch-assisted request
+SR000108,CUST0021,ACC00027,statement_request,in_progress,2025-07-07,Requested through mobile banking
+SR000109,CUST0072,ACC00093,debit_card_block,completed,2025-08-06,Customer initiated request
+SR000110,CUST0016,ACC00021,cheque_book_request,completed,2025-12-09,Branch-assisted request
+SR000111,CUST0035,ACC00046,statement_request,submitted,2025-10-01,Branch-assisted request
+SR000112,CUST0043,ACC00058,debit_card_block,rejected,2025-06-12,Requested through mobile banking
+SR000113,CUST0052,ACC00069,limit_increase,completed,2025-01-31,Customer initiated request
+SR000114,CUST0035,ACC00046,cheque_book_request,in_progress,2025-04-09,Requested through mobile banking
+SR000115,CUST0025,ACC00033,limit_increase,completed,2025-10-31,Requested through mobile banking
+SR000116,CUST0045,ACC00060,debit_card_block,completed,2025-11-27,Requested through mobile banking
+SR000117,CUST0066,ACC00086,address_update,submitted,2025-09-11,Branch-assisted request
+SR000118,CUST0006,ACC00009,limit_increase,submitted,2025-10-27,Awaiting verification
+SR000119,CUST0028,ACC00036,address_update,completed,2025-03-09,Branch-assisted request
+SR000120,CUST0024,ACC00031,statement_request,rejected,2025-09-08,Awaiting verification
+SR000121,CUST0033,ACC00043,address_update,rejected,2025-05-16,Requested through mobile banking
+SR000122,CUST0005,ACC00007,statement_request,completed,2025-01-28,Customer initiated request
+SR000123,CUST0056,ACC00073,statement_request,in_progress,2025-07-19,Branch-assisted request
+SR000124,CUST0070,ACC00090,debit_card_block,rejected,2025-07-06,Branch-assisted request
+SR000125,CUST0027,ACC00035,statement_request,in_progress,2025-10-15,Branch-assisted request
+SR000126,CUST0084,ACC00107,statement_request,submitted,2025-10-26,Customer initiated request
+SR000127,CUST0018,ACC00023,cheque_book_request,completed,2025-01-13,Awaiting verification
+SR000128,CUST0021,ACC00027,address_update,completed,2025-04-12,Awaiting verification
+SR000129,CUST0006,ACC00009,statement_request,submitted,2025-10-21,Requested through mobile banking
+SR000130,CUST0019,ACC00025,statement_request,submitted,2025-08-14,Requested through mobile banking
+SR000131,CUST0051,ACC00068,address_update,submitted,2025-09-02,Branch-assisted request
+SR000132,CUST0026,ACC00034,statement_request,submitted,2025-04-22,Requested through mobile banking
+SR000133,CUST0048,ACC00064,debit_card_block,completed,2025-05-07,Branch-assisted request
+SR000134,CUST0035,ACC00046,statement_request,completed,2025-03-21,Requested through mobile banking
+SR000135,CUST0055,ACC00072,statement_request,completed,2025-10-19,Awaiting verification
+SR000136,CUST0093,ACC00120,address_update,completed,2025-11-06,Branch-assisted request
+SR000137,CUST0092,ACC00119,statement_request,submitted,2025-03-30,Awaiting verification
+SR000138,CUST0093,ACC00120,cheque_book_request,rejected,2025-05-28,Requested through mobile banking
+SR000139,CUST0057,ACC00074,limit_increase,in_progress,2025-03-09,Requested through mobile banking
+SR000140,CUST0088,ACC00113,cheque_book_request,in_progress,2025-04-20,Requested through mobile banking
+SR000141,CUST0051,ACC00068,statement_request,rejected,2025-02-22,Awaiting verification
+SR000142,CUST0053,ACC00070,cheque_book_request,completed,2025-01-21,Branch-assisted request
+SR000143,CUST0094,ACC00121,address_update,completed,2025-02-20,Customer initiated request
+SR000144,CUST0021,ACC00027,debit_card_block,submitted,2025-03-04,Customer initiated request
+SR000145,CUST0045,ACC00060,debit_card_block,in_progress,2025-09-30,Requested through mobile banking
+SR000146,CUST0005,ACC00007,address_update,completed,2025-10-28,Branch-assisted request
+SR000147,CUST0022,ACC00028,statement_request,rejected,2025-09-09,Awaiting verification
+SR000148,CUST0035,ACC00046,debit_card_block,in_progress,2025-06-12,Branch-assisted request
+SR000149,CUST0028,ACC00036,statement_request,in_progress,2025-03-10,Awaiting verification
+SR000150,CUST0067,ACC00087,limit_increase,rejected,2025-10-24,Requested through mobile banking
+SR000151,CUST0011,ACC00016,cheque_book_request,submitted,2025-01-07,Requested through mobile banking
+SR000152,CUST0049,ACC00066,statement_request,rejected,2025-03-26,Customer initiated request
+SR000153,CUST0033,ACC00043,address_update,rejected,2025-10-19,Awaiting verification
+SR000154,CUST0044,ACC00059,statement_request,submitted,2025-07-04,Branch-assisted request
+SR000155,CUST0061,ACC00079,cheque_book_request,submitted,2025-07-02,Requested through mobile banking
+SR000156,CUST0001,ACC00001,cheque_book_request,rejected,2025-04-24,Customer initiated request
+SR000157,CUST0086,ACC00110,cheque_book_request,rejected,2025-11-15,Requested through mobile banking
+SR000158,CUST0030,ACC00039,statement_request,in_progress,2025-02-23,Requested through mobile banking
+SR000159,CUST0079,ACC00101,debit_card_block,completed,2025-02-13,Branch-assisted request
+SR000160,CUST0067,ACC00087,cheque_book_request,in_progress,2025-08-21,Branch-assisted request
+SR000161,CUST0078,ACC00100,limit_increase,in_progress,2025-07-30,Customer initiated request
+SR000162,CUST0001,ACC00001,statement_request,in_progress,2025-03-30,Customer initiated request
+SR000163,CUST0072,ACC00093,cheque_book_request,in_progress,2025-03-04,Branch-assisted request
+SR000164,CUST0045,ACC00060,debit_card_block,completed,2025-10-19,Awaiting verification
+SR000165,CUST0099,ACC00126,debit_card_block,in_progress,2025-04-18,Customer initiated request
+SR000166,CUST0042,ACC00056,address_update,submitted,2025-08-24,Branch-assisted request
+SR000167,CUST0058,ACC00075,debit_card_block,in_progress,2025-04-11,Customer initiated request
+SR000168,CUST0071,ACC00091,statement_request,submitted,2025-11-06,Branch-assisted request
+SR000169,CUST0009,ACC00013,address_update,submitted,2025-03-28,Branch-assisted request
+SR000170,CUST0016,ACC00021,cheque_book_request,submitted,2025-08-16,Awaiting verification
+SR000171,CUST0064,ACC00082,limit_increase,rejected,2025-06-16,Branch-assisted request
+SR000172,CUST0088,ACC00113,cheque_book_request,completed,2025-10-22,Customer initiated request
+SR000173,CUST0039,ACC00052,cheque_book_request,completed,2025-11-13,Awaiting verification
+SR000174,CUST0023,ACC00029,statement_request,rejected,2025-11-15,Branch-assisted request
+SR000175,CUST0087,ACC00111,debit_card_block,rejected,2025-04-02,Awaiting verification
+SR000176,CUST0044,ACC00059,limit_increase,submitted,2025-05-28,Requested through mobile banking
+SR000177,CUST0006,ACC00009,debit_card_block,completed,2025-12-06,Branch-assisted request
+SR000178,CUST0006,ACC00009,statement_request,in_progress,2025-02-24,Awaiting verification
+SR000179,CUST0050,ACC00067,debit_card_block,completed,2025-11-06,Requested through mobile banking
+SR000180,CUST0074,ACC00096,cheque_book_request,rejected,2025-07-13,Awaiting verification
+SR000181,CUST0033,ACC00043,statement_request,rejected,2025-10-16,Branch-assisted request
+SR000182,CUST0069,ACC00089,statement_request,completed,2025-11-14,Customer initiated request
+SR000183,CUST0097,ACC00124,cheque_book_request,rejected,2025-11-27,Awaiting verification
+SR000184,CUST0059,ACC00076,statement_request,completed,2025-02-16,Awaiting verification
+SR000185,CUST0080,ACC00102,limit_increase,rejected,2025-10-03,Branch-assisted request
+SR000186,CUST0028,ACC00036,statement_request,submitted,2025-02-07,Requested through mobile banking
+SR000187,CUST0036,ACC00047,cheque_book_request,rejected,2025-05-17,Branch-assisted request
+SR000188,CUST0087,ACC00111,address_update,in_progress,2025-08-13,Customer initiated request
+SR000189,CUST0035,ACC00046,cheque_book_request,completed,2025-01-21,Awaiting verification
+SR000190,CUST0081,ACC00103,statement_request,completed,2025-02-04,Awaiting verification
+SR000191,CUST0048,ACC00064,limit_increase,in_progress,2025-08-10,Requested through mobile banking
+SR000192,CUST0097,ACC00124,debit_card_block,in_progress,2025-08-29,Requested through mobile banking
+SR000193,CUST0044,ACC00059,cheque_book_request,in_progress,2025-07-06,Awaiting verification
+SR000194,CUST0062,ACC00080,cheque_book_request,in_progress,2025-05-08,Customer initiated request
+SR000195,CUST0004,ACC00006,statement_request,completed,2025-10-28,Customer initiated request
+SR000196,CUST0048,ACC00064,debit_card_block,completed,2025-04-03,Branch-assisted request
+SR000197,CUST0100,ACC00127,statement_request,submitted,2025-01-04,Customer initiated request
+SR000198,CUST0043,ACC00058,limit_increase,in_progress,2025-07-28,Customer initiated request
+SR000199,CUST0090,ACC00117,cheque_book_request,in_progress,2025-05-18,Customer initiated request
+SR000200,CUST0032,ACC00042,address_update,in_progress,2025-03-06,Branch-assisted request
