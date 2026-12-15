@@ -1,6 +1,8 @@
 
 from pathlib import Path
 
+from app.agents.service_context import resolve_service_category
+
 from app.graph.state import BankFlowState
 from app.database.repositories.cards import get_cards_by_customer
 from app.database.repositories.loans import get_loans_by_customer
@@ -22,42 +24,26 @@ with open(PROMPT_PATH, "r", encoding="utf-8") as file:
 
 
 
+
 def service_agent_node(state: BankFlowState) -> dict:
     customer_id = state["customer_id"]
-    query = state.get("query", "").strip().lower()
+    query = state.get("query", "").strip()
     history = state.get("messages", [])
 
     try:
-        # Determine service category from current query first.
-        if any(word in query for word in ["card", "debit", "credit"]):
-            category = "cards"
+        # Resolve category using current query and conversation history.
+        category = resolve_service_category(query, history)
 
-        elif any(word in query for word in ["loan", "emi"]):
-            category = "loans"
+        if category == "ambiguous":
+            return {
+                "agent_response": (
+                    "Could you clarify whether you're asking about "
+                    "your card, loan, or service request?"
+                ),
+                "status": "completed",
+            }
 
-        elif any(word in query for word in ["request", "cheque", "kyc", "address"]):
-            category = "requests"
-
-        else:
-            # Use recent conversation context for follow-up queries.
-            previous_user_messages = [
-                message["content"].lower()
-                for message in history
-                if message.get("role") == "user"
-            ]
-
-            recent_context = " ".join(previous_user_messages[-3:])
-
-            if any(word in recent_context for word in ["card", "debit", "credit"]):
-                category = "cards"
-
-            elif any(word in recent_context for word in ["loan", "emi"]):
-                category = "loans"
-
-            else:
-                category = "requests"
-
-        # Fetch verified records for the authenticated customer.
+        # Fetch verified customer records.
         if category == "cards":
             records = get_cards_by_customer(customer_id)
 
@@ -103,7 +89,7 @@ def service_agent_node(state: BankFlowState) -> dict:
         messages.append({
             "role": "user",
             "content": (
-                f"Current query: {state['query']}\n\n"
+                f"Current query: {query}\n\n"
                 f"{record_type}:\n{record_context}"
             ),
         })
