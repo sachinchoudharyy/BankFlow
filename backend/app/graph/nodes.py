@@ -21,6 +21,7 @@ VALID_INTENTS = {
     "accounts",
     "transactions",
     "services",
+    "policy",
     "general",
 }
 
@@ -69,5 +70,5 @@ def coordinator_node(state: BankFlowState) -> dict:
     except Exception:
         return {
             "status": "error",
-            "error": "Unable to classify your query. Please try again.",
+            "error": "Unable to process your query. Please try again.",
         }

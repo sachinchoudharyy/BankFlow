@@ -18,6 +18,7 @@ class BankFlowState(TypedDict, total=False):
         "accounts",
         "transactions",
         "services",
+        "policy",
         "general",
     ]
 

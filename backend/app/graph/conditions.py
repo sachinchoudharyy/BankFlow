@@ -17,6 +17,9 @@ def route_by_intent(state: BankFlowState) -> str:
     if intent == "services":
         return "services"
 
+    if intent == "policy":
+        return "policy"
+
     if intent == "general":
         return "general"
 
