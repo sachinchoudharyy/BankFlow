@@ -1,14 +1,16 @@
 
+import asyncio
+import json
+import os
+import sys
 from pathlib import Path
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
 
 from app.agents.service_context import resolve_service_category
 from app.agents.record_resolver import resolve_record
 from app.graph.state import BankFlowState
-from app.database.repositories.cards import get_cards_by_customer
-from app.database.repositories.loans import get_loans_by_customer
-from app.database.repositories.service_requests import (
-    get_service_requests_by_customer,
-)
 from app.llm.groq_provider import groq_provider
 
 
@@ -21,6 +23,68 @@ PROMPT_PATH = (
 
 with open(PROMPT_PATH, "r", encoding="utf-8") as file:
     SERVICE_PROMPT = file.read()
+
+
+async def _get_records_from_mcp(
+    customer_id: str,
+    tool_name: str,
+) -> list[dict]:
+
+    server_params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "app.mcp_servers.services_server"],
+        env=os.environ.copy(),
+    )
+
+    async with stdio_client(server_params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+
+            result = await session.call_tool(
+                tool_name,
+                arguments={"customer_id": customer_id},
+            )
+
+            if result.isError:
+                raise RuntimeError("Services MCP tool execution failed")
+
+            if result.structuredContent is not None:
+                data = result.structuredContent
+                if isinstance(data, dict) and "result" in data:
+                    data = data["result"]
+                return data
+
+            if result.content and hasattr(result.content[0], "text"):
+                return json.loads(result.content[0].text)
+
+            return []
+
+
+def get_cards_by_customer(customer_id: str) -> list[dict]:
+    return asyncio.run(
+        _get_records_from_mcp(
+            customer_id,
+            "get_customer_cards_tool",
+        )
+    )
+
+
+def get_loans_by_customer(customer_id: str) -> list[dict]:
+    return asyncio.run(
+        _get_records_from_mcp(
+            customer_id,
+            "get_customer_loans_tool",
+        )
+    )
+
+
+def get_service_requests_by_customer(customer_id: str) -> list[dict]:
+    return asyncio.run(
+        _get_records_from_mcp(
+            customer_id,
+            "get_customer_service_requests_tool",
+        )
+    )
 
 
 def service_agent_node(state: BankFlowState) -> dict:
