@@ -1,0 +1,65 @@
+
+import json
+from pathlib import Path
+
+from app.graph.state import BankFlowState
+from app.llm.groq_provider import groq_provider
+
+
+PROMPT_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "llm"
+    / "prompts"
+    / "coordinator.txt"
+)
+
+with open(PROMPT_PATH, "r", encoding="utf-8") as file:
+    COORDINATOR_PROMPT = file.read()
+
+
+VALID_INTENTS = {
+    "accounts",
+    "transactions",
+    "services",
+    "general",
+}
+
+
+def coordinator_node(state: BankFlowState) -> dict:
+    query = state.get("query", "").strip()
+
+    if not query:
+        return {
+            "status": "error",
+            "error": "Query cannot be empty.",
+        }
+
+    try:
+        response = groq_provider.generate_response(
+            system_prompt=COORDINATOR_PROMPT,
+            user_prompt=query,
+            temperature=0,
+            max_tokens=200,
+        )
+
+        result = json.loads(response)
+
+        if not isinstance(result, dict):
+            raise ValueError("Invalid JSON response format.")
+
+        intent = result.get("intent")
+
+        if not isinstance(intent, str) or intent not in VALID_INTENTS:
+            raise ValueError("Invalid intent returned by Groq.")
+
+        return {
+            "intent": intent,
+            "status": "routed",
+            "error": "",
+        }
+
+    except Exception:
+        return {
+            "status": "error",
+            "error": "Unable to classify your query. Please try again.",
+        }
